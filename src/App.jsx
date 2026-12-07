@@ -8,7 +8,7 @@ import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import Notice from './components/Notice.jsx';
 import { products, auctions } from './data/catalog.js';
-
+const base = import.meta.env.BASE_URL;
 const DEMO_USER = {
   id: 'hive-demo-001',
   name: 'Hlamalane Marhanele',
@@ -195,10 +195,10 @@ export default function App() {
     setModal('order-success');
   };
   const carouselImages = [
-    { src: '/assets/images/try-on-preview.png', alt: 'Model wearing a colourful reworked outfit', caption: 'A new look, another life' },
-    { src: '/assets/images/hero-model-01.png', alt: 'Model wearing a reimagined green jacket', caption: 'Reworked with intention' },
-    { src: '/assets/images/hero-model-02.png', alt: 'Model wearing a second-life fashion look', caption: 'Made to be worn again' },
-    { src: '/assets/images/donate-green-jacket.png', alt: 'A reimagined green garment', caption: 'Discover the possibilities' }
+    { src: `${base}assets/images/try-on-preview.png`, alt: 'Model wearing a colourful reworked outfit', caption: 'A new look, another life' },
+    { src: `${base}assets/images/hero-model-01.png`, alt: 'Model wearing a reimagined green jacket', caption: 'Reworked with intention' },
+    { src: `${base}assets/images/hero-model-02.png`, alt: 'Model wearing a second-life fashion look', caption: 'Made to be worn again' },
+    { src: `${base}assets/images/donate-green-jacket.png`, alt: 'A reimagined green garment', caption: 'Discover the possibilities' }
   ];
   const changeSlide = direction => setTryOnIndex(index => (index + direction + carouselImages.length) % carouselImages.length);
 
