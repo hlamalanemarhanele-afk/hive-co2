@@ -238,7 +238,7 @@ export default function App() {
       </section>
 
       <section className="passport-section">
-        <div className="passport-visual"><img src={`${base}/assets/images/product-denim-shorts.png" alt="Upcycled denim shorts"/><div className="passport-sticker">EVERY PIECE<br/>HAS A PAST<br/>& A FUTURE.</div></div>
+        <div className="passport-visual"><img src={`${base}/assets/images/product-denim-shorts.png`} alt="Upcycled denim shorts" /></div>
         <div className="passport-copy"><div className="section-kicker">03 / BEYOND THE LABEL</div><h2>Know the story<br/>behind <em>the stitch.</em></h2><p className="lead">A Digital Passport is a garment's story card — its origin, maker, materials and the impact of keeping it in circulation.</p><div className="passport-facts"><div><span>ORIGIN</span><strong>Hive Studio, Melville</strong></div><div><span>CRAFT</span><strong>Hand-finished & reimagined</strong></div><div><span>IMPACT</span><strong>Textiles given another life</strong></div></div><Notice title="Digital Passport preview">Live provenance records and verified impact data will connect to the HIVE backend.</Notice></div>
       </section>
 
