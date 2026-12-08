@@ -9,7 +9,7 @@ export default function Header({ cartCount, onCart, onAccount, user, onLogout, o
   return <header className="site-header">
     <div className="uxd-credit-strip">Designed with care & creativity by <strong>UluntuXD</strong></div>
     <div className="nav-wrap">
-      <a className="brand" href="#home" aria-label="HIVE and CO home"><img src="/assets/icons/logo-hive-dark.png" alt="HIVE & CO"/></a>
+      <a className="brand" href="#home" aria-label="HIVE and CO home"><img src="/hive-co2/assets/icons/logo-hive-dark.png" alt="HIVE & CO" /></a>
       <button className="mobile-toggle icon-button" onClick={() => setOpen(value => !value)} aria-label="Toggle navigation">{open ? <X/> : <Menu/>}</button>
       <nav className={open ? 'nav-links open' : 'nav-links'} aria-label="Main navigation">
         {links.map(([label,id]) => <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{label}</a>)}
