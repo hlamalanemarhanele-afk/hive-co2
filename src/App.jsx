@@ -96,7 +96,13 @@ export default function App() {
   const [authError, setAuthError] = useState('');
   const [checkoutDetails, setCheckoutDetails] = useState({ name: '', email: '', address: '' });
   const [checkoutStep, setCheckoutStep] = useState('delivery');
-  const [donationForm, setDonationForm] = useState({ garment: 'Jacket / outerwear', condition: 'Good', story: '', handover: 'Drop off at Hive Studio' });
+  //const [donationForm, setDonationForm] = useState({ garment: 'Jacket / outerwear', condition: 'Good', story: '', handover: 'Drop off at Hive Studio' });
+  const [donationForm, setDonationForm] = useState({
+  garment: 'Jacket / outerwear',
+  condition: 'Good',
+  story: '',
+  handover: ''
+});
 
   useEffect(() => { localStorage.setItem(STORAGE.cart, JSON.stringify(cart)); }, [cart]);
   useEffect(() => { user ? localStorage.setItem(STORAGE.user, JSON.stringify(user)) : localStorage.removeItem(STORAGE.user); }, [user]);
@@ -262,10 +268,46 @@ export default function App() {
         <div className="donate-image"><img src={`${base}/assets/images/donate-green-jacket.png`} alt="Green jacket ready to be donated" /><span className="image-note">YOUR WARDROBE<br />CAN MAKE A DIFFERENCE</span></div>
         <div className="donate-copy"><div className="section-kicker">04 / CLOSE THE LOOP</div><h2>Give it a second <em>life.</em></h2><p className="lead">That jacket at the back of your wardrobe could become someone's next creative opportunity. Tell us a little about your garment.</p>
           <form className="donation-form" onSubmit={submitDonation}>
-            <label>Your name<input name="name" required defaultValue={user?.name || ''} placeholder="e.g. Hlamalane Marhanele"/></label>
+
+            
+           <label>
+        Your name
+          <input
+             name="name"
+             required
+              defaultValue={user?.name || ''}
+           placeholder="e.g. Hlamalane Marhanele"
+         />
+         </label>
+
+      <label>
+       Email address
+       <input
+         name="email"
+        type="email"
+         required
+          defaultValue={user?.email || ''}
+          placeholder="you@example.com"
+     />
+       </label>
             <div className="form-two"><label>Garment type<select value={donationForm.garment} onChange={event => setDonationForm(current => ({ ...current, garment: event.target.value }))}><option>Jacket / outerwear</option><option>Denim</option><option>Top / knitwear</option><option>Other</option></select></label><label>Condition<select value={donationForm.condition} onChange={event => setDonationForm(current => ({ ...current, condition: event.target.value }))}><option>Good</option><option>New</option><option>Needs repair</option></select></label></div>
             <label>Tell us its story<textarea rows="3" value={donationForm.story} onChange={event => setDonationForm(current => ({ ...current, story: event.target.value }))} placeholder="A little about the garment..."/></label>
-            <label>Handover preference<select value={donationForm.handover} onChange={event => setDonationForm(current => ({ ...current, handover: event.target.value }))}><option>Drop off at Hive Studio</option><option>Choose a collection point</option><option>Arrange collection (demo)</option></select></label>
+
+            <label>
+         Handover preference
+         <select
+            required
+            value={donationForm.handover}
+           onChange={event => setDonationForm(current => ({
+            ...current,
+         handover: event.target.value
+          }))}
+          >
+          <option value="" disabled>Choose a collection point</option>
+        <option value="Drop off at Hive Studio">Drop off at Hive Studio</option>
+        <option value="Arrange collection (demo)">Arrange collection (demo)</option>
+        </select>
+         </label>
             <button className="button button-lime" type="submit">Submit demo donation <ArrowRight size={16}/></button>
             <p className="form-footnote">Demo only · Your donation is saved in this browser and shown in My Hive.</p>
           </form>
@@ -306,7 +348,30 @@ export default function App() {
         {onboardingStep === 2 && <><h2>What catches your <em>eye?</em></h2><p className="muted">Choose categories and the styles you enjoy.</p><p className="choice-label">CATEGORIES</p><div className="choice-grid">{['Accessories','Outerwear','Gifts','Denim','Activewear','Babywear'].map(item => <button key={item} type="button" className={interestChoices.includes(item) ? 'choice-chip chosen' : 'choice-chip'} onClick={() => setInterestChoices(old => old.includes(item) ? old.filter(x => x !== item) : [...old,item])}>{item}</button>)}</div><p className="choice-label">STYLE PREFERENCES</p><div className="choice-grid">{['Unique','Vintage','Edgy','Boho','Formal'].map(item => <button key={item} type="button" className={interestChoices.includes(item) ? 'choice-chip chosen' : 'choice-chip'} onClick={() => setInterestChoices(old => old.includes(item) ? old.filter(x => x !== item) : [...old,item])}>{item}</button>)}</div><div className="onboarding-actions"><button className="button button-outline" onClick={() => setOnboardingStep(1)}>Back</button><button className="button button-dark" onClick={() => finishOnboarding(false)}>Save my preferences <ArrowRight size={16}/></button></div></>}
       </div>}
       {modal === 'dashboard' && user && <AccountDashboard user={user} donations={donations} orders={orders} preferences={preferences} onLogout={logout} onClose={() => setModal(null)}/>}
-      {modal === 'donation-success' && <div className="success-view"><CheckCircle2 size={42}/><div className="modal-kicker">DONATION PLEDGE SAVED</div><h2>Thank you for <em>giving.</em></h2><p className="lead">Your demo donation is now listed in My Hive with an “Awaiting review” status.</p><button className="button button-dark" onClick={() => setModal(user ? 'dashboard' : 'account')}>View My Hive <ArrowRight size={16}/></button></div>}
+       {modal === 'donation-success' && (
+      <div className="success-view">
+        <CheckCircle2 size={42}/>
+         <div className="modal-kicker">DONATION PLEDGE RECEIVED</div>
+          <h2>Thank you for <em>giving.</em></h2>
+       <p className="lead">
+           Your donation details have been captured successfully.
+         Thank you for helping give clothing a second life.
+        </p>
+
+       <Notice title="Backend configuration required">
+        This is currently a frontend demonstration. A backend and
+        database must still be implemented to securely store donor
+        details, manage collection points and track each donation
+        throughout its journey. No physical collection has been arranged yet.
+        </Notice>
+
+        <button className="button button-dark"
+         onClick={() => setModal(user ? 'dashboard' : null)}>
+         {user ? 'View My Hive' : 'Back to HIVE'}
+          <ArrowRight size={16}/>
+         </button>
+       </div>
+     )}
       {modal === 'ai' && <><div className="modal-kicker">VIRTUAL TRY-ON</div><h2>Imagine the <em>possibilities.</em></h2><img className="modal-feature-image" src={carouselImages[tryOnIndex].src} alt={carouselImages[tryOnIndex].alt}/><p className="lead">Choose a garment and preview how it could look on a selected model.</p><Notice title="AI provider configuration required">Connect a suitable commercial virtual try-on provider, configure credentials securely on the backend, and establish image consent, retention and privacy rules.</Notice><button className="button button-disabled full-width" disabled>Try-On is not configured</button></>}
       {modal?.type === 'bid' && <><div className="modal-kicker">THE MELVILLE ARCHIVES AUCTION</div><h2>Make a <em>bid.</em></h2><img className="modal-feature-image" src={modal.auction.image} alt={modal.auction.name}/><h3>{modal.auction.name}</h3><p className="muted">Current demo bid: {money(modal.auction.bid)}</p><div className="bid-options">{[50,100,250].map(increment => <button key={increment} className="filter-chip" onClick={() => setBid(modal.auction.bid + increment)}>+R{increment}</button>)}</div><div className="bid-value">Your demo bid <strong>{money(bid)}</strong></div><Notice title="Live bidding is not connected">This is a bid preview only. The future backend must validate and record bids securely.</Notice><button className="button button-disabled full-width" disabled>Live bidding requires backend configuration</button></>}
       {modal?.image && <><div className="modal-kicker">GARMENT DETAILS</div><img className="modal-feature-image" src={modal.image} alt={modal.name}/><h2>{modal.name}</h2><p className="muted">{modal.creator} · {modal.impact}</p><strong className="modal-price">{money(modal.price)}</strong><button className="button button-dark full-width" onClick={() => { add(modal); }}>Buy now <ShoppingBag size={16}/></button><Notice title="Digital Passport preview">Verified provenance and maker records will be provided by the future HIVE backend.</Notice></>}
