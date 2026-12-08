@@ -8,7 +8,7 @@ import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import Notice from './components/Notice.jsx';
 import { products, auctions } from './data/catalog.js';
-const base = import.meta.env.BASE_URL;
+const base = '/hive-co2/';
 const DEMO_USER = {
   id: 'hive-demo-001',
   name: 'Hlamalane Marhanele',
