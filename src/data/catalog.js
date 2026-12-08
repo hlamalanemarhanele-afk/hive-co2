@@ -1,4 +1,4 @@
-const base = import.meta.env.BASE_URL;
+const base = '/hive-co2/;
 
 export const products = [
   { id: 1, name: 'Celestial Denim Shorts', category: 'Denim', price: 380, creator: 'Tumi Vance', image: `${base}assets/images/product-denim-shorts.png`, tag: 'Artist edition', impact: 'Made to last' },
