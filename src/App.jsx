@@ -214,7 +214,7 @@ export default function App() {
           <div className="hero-proof"><div className="proof-icon"><Leaf size={19}/></div><div><strong>Wear the change.</strong><span>Every piece has a story worth continuing.</span></div></div>
         </div>
         <div className="hero-art">
-          <<div className="hero-image hero-image-one"><img src={`${base}assets/images/hero-model-01.png`} alt="Model wearing a circular fashion look" /></div>
+          <div className="hero-image hero-image-one"><img src={`${base}assets/images/hero-model-01.png`} alt="Model wearing a circular fashion look" /></div>
 <div className="hero-image hero-image-two"><img src={`${base}assets/images/hero-model-02.png`} alt="Second model wearing a reimagined outfit" /></div>
           <div className="hero-stamp"><span>GIVE · CREATE · COLLECT · </span><strong>HIVE<br/>& CO.</strong></div>
           <div className="hero-caption">01 / A NEW KIND OF WARDROBE</div>
