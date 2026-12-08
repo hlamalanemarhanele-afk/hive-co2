@@ -2,6 +2,9 @@
 
 A responsive React/Vite frontend demonstration built on the supplied HIVE & CO starter project and the 25-screen Figma/PDF prototype. This version focuses on a more complete customer-facing demonstration: account entry, a My Hive dashboard, sample donations, a persistent browser cart, demo order history and a working visual carousel.
 
+https://hlamalanemarhanele-afk.github.io/hive-co2/
+
+
 ## Project status
 
 **Frontend demonstration only — not production commerce software.**
