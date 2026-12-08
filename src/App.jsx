@@ -168,25 +168,41 @@ export default function App() {
     setUser(created); setOnboardingStep(0); setModal('onboarding'); notify('Your local demo profile has been created');
   };
   const submitDonation = event => {
-    event.preventDefault();
-    if (!user) { setPendingAction(() => () => { const form = document.querySelector('.donation-form'); if (form) form.requestSubmit(); }); setAuthMode('login'); setModal('account'); notify('Log in to submit and track your donation'); return; }
-    const form = new FormData(event.currentTarget);
-    const item = {
-      id: `DON-${Date.now().toString().slice(-6)}`,
-      garment: donationForm.garment,
-      condition: donationForm.condition,
-      story: donationForm.story,
-      handover: donationForm.handover,
-      date: new Date().toLocaleDateString('en-ZA'),
-      status: 'Awaiting review'
-    };
-    setDonations(current => [item, ...current]);
-    if (user) setUser(current => ({ ...current, donations: (current.donations || 0) + 1 }));
-    setDonationForm({ garment: 'Jacket / outerwear', condition: 'Good', story: '', handover: 'Drop off at Hive Studio' });
-    event.currentTarget.reset();
-    notify('Your demo donation has been added to My Hive');
-    setModal('donation-success');
+  event.preventDefault();
+
+  const form = new FormData(event.currentTarget);
+
+  const item = {
+    id: `DON-${Date.now().toString().slice(-6)}`,
+    donorName: String(form.get('name') || '').trim(),
+    donorEmail: String(form.get('email') || '').trim(),
+    garment: donationForm.garment,
+    condition: donationForm.condition,
+    story: donationForm.story,
+    handover: donationForm.handover,
+    date: new Date().toLocaleDateString('en-ZA'),
+    status: 'Awaiting review'
   };
+
+  setDonations(current => [item, ...current]);
+
+  if (user) {
+    setUser(current => ({
+      ...current,
+      donations: (current.donations || 0) + 1
+    }));
+  }
+
+  setDonationForm({
+    garment: 'Jacket / outerwear',
+    condition: 'Good',
+    story: '',
+    handover: ''
+  });
+
+  event.currentTarget.reset();
+  setModal('donation-success');
+};
   const submitDemoOrder = event => {
     event.preventDefault();
     const order = { id: `HIVE-${Date.now().toString().slice(-6)}`, date: new Date().toLocaleDateString('en-ZA'), items: cartCount, total };
