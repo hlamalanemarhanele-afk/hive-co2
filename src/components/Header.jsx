@@ -7,7 +7,7 @@ export default function Header({ cartCount, onCart, onAccount, user, onLogout, o
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchText, setSearchText] = useState('');
   return <header className="site-header">
-    <div className="uxd-credit-strip">Designed with care & creativity by <strong>UluntuXD</strong></div>
+    <
     <div className="nav-wrap">
       <a className="brand" href="#home" aria-label="HIVE and CO home"><img src="/hive-co2/assets/icons/logo-hive-dark.png" alt="HIVE & CO" /></a>
       <button className="mobile-toggle icon-button" onClick={() => setOpen(value => !value)} aria-label="Toggle navigation">{open ? <X/> : <Menu/>}</button>
