@@ -6,13 +6,13 @@ export default function Header({ cartCount, onCart, onAccount, user, onLogout, o
   const [open, setOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchText, setSearchText] = useState('');
-  return <header className="site-header">
-    <
-    <div className="nav-wrap">
-      <a className="brand" href="#home" aria-label="HIVE and CO home"><img src="/hive-co2/assets/icons/logo-hive-dark.png" alt="HIVE & CO" /></a>
-      <button className="mobile-toggle icon-button" onClick={() => setOpen(value => !value)} aria-label="Toggle navigation">{open ? <X/> : <Menu/>}</button>
-      <nav className={open ? 'nav-links open' : 'nav-links'} aria-label="Main navigation">
-        {links.map(([label,id]) => <a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{label}</a>)}
+ return (
+    <header className="site-header">
+      <div className="nav-wrap">
+        <a className="brand" href="#home" aria-label="HIVE and CO home"><img src="/hive-co2/assets/icons/logo-hive.png" alt="HIVE & CO" /></a>
+        <button className="mobile-toggle icon-button" onClick={() => setOpen((value) => !value)} aria-label="Toggle navigation">{open ? <X /> : <Menu />}</button>
+        <nav className={open ? 'nav-links open' : 'nav-links'} aria-label="Main navigation">
+        {links.map(([label,id]) a key={id} href={`#${id}`} onClick={() => setOpen(false)}>{label}</a>)}
       </nav>
       <div className="nav-tools">
         <button className="icon-button search-link" onClick={() => { setSearchOpen(value => !value); setTimeout(() => document.getElementById('header-product-search')?.focus(), 0); }} aria-label="Search the gallery" aria-expanded={searchOpen}><Search size={19}/></button>
