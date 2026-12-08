@@ -243,7 +243,7 @@ export default function App() {
       </section>
 
       <section className="donate-section section-pad" id="donate">
-        <div className="donate-image"><img src={'${base}/assets/images/donate-green-jacket.png" alt="Green jacket ready to be donated"/><span className="image-note">YOUR WARDROBE<br/>CAN MAKE A DIFFERENCE</span></div>
+        <div className="donate-image"><img src={`${base}/assets/images/donate-green-jacket.png" alt="Green jacket ready to be donated"/><span className="image-note">YOUR WARDROBE<br/>CAN MAKE A DIFFERENCE</span></div>
         <div className="donate-copy"><div className="section-kicker">04 / CLOSE THE LOOP</div><h2>Give it a second <em>life.</em></h2><p className="lead">That jacket at the back of your wardrobe could become someone's next creative opportunity. Tell us a little about your garment.</p>
           <form className="donation-form" onSubmit={submitDonation}>
             <label>Your name<input name="name" required defaultValue={user?.name || ''} placeholder="e.g. Hlamalane Marhanele"/></label>
