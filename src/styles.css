@@ -96,6 +96,16 @@ p{line-height:1.75}
 .success-view>svg{color:#6d8a48;margin:0 auto 16px}
 .success-view .lead{max-width:520px;margin:10px auto 22px}
 .success-view .button{margin:0 auto}
+
+.success-view .integration-note {
+  text-align: left;
+  margin: 24px 0;
+}
+
+.success-view .lead {
+  margin-bottom: 18px;
+}
+
 .cart-row-info strong{font-size:13px}
 .cart-row-info span{font-size:12px}
 .qty-control{font-size:12px}
